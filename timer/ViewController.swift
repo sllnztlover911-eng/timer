@@ -10,7 +10,16 @@ import UIKit
 class ViewController: UIViewController {
 
     
-    @IBOutlet var textfield: UITextField!
+    
+ 
+    
+    
+    @IBOutlet var datePicker1: UIDatePicker!
+    
+    
+    @IBOutlet var datePicker2: UIDatePicker!
+    
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,7 +29,8 @@ class ViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "SecondVC" {
             if let vc = segue.destination as? SecondViewController{
-                vc.text = textfield.text!
+                vc.datePick1 = datePicker1.date
+                vc.datePick2 = datePicker2.date
             }
         }
     }
